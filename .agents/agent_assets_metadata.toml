@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "0ZDELH0Jj4jW2G85Y12BN"
+uri = "file://artifacts/bep-website/public/images/girls-studying.png"
+type = "image"
+title = "Girls studying in rural Nepal"
+
+[[generated]]
+id = "5w2LTeRoa40fxa_F9-J6p"
+uri = "file://artifacts/bep-website/public/images/nepal-classroom.png"
+type = "image"
+title = "Classroom in Nepal"
+
+[[generated]]
+id = "go5mmNASm0jOMBGBCOpOB"
+uri = "file://artifacts/bep-website/public/images/health-workshop.png"
+type = "image"
+title = "Health workshop"
