@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Heart, ArrowRight, GraduationCap, Users, Star } from "lucide-react";
+import studentsClassroomImg from "@assets/photos/students-classroom.jpg";
+import writingStudyImg from "@assets/photos/writing-study.jpg";
+import girlsEducationImg from "@assets/photos/girls-education.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -43,8 +46,16 @@ export default function Students() {
   return (
     <div className="pt-20">
       {/* Header */}
-      <section className="py-20 bg-[#1a1a2e] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <section className="relative py-28 bg-[#1a1a2e] text-white overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={studentsClassroomImg}
+            alt="Students in classroom"
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a2e] via-[#1a1a2e]/80 to-transparent" />
+        </div>
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -53,10 +64,10 @@ export default function Students() {
             <span className="text-primary text-sm font-semibold uppercase tracking-widest">
               Our Bahinis
             </span>
-            <h1 className="mt-4 text-4xl sm:text-5xl font-bold leading-tight">
+            <h1 className="mt-4 text-4xl sm:text-5xl font-bold leading-tight max-w-xl">
               Meet the girls we support.
             </h1>
-            <p className="mt-5 text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-5 text-white/70 text-lg max-w-xl leading-relaxed">
               &ldquo;Bahini&rdquo; means sister in Nepali. Each of our bahinis is proof that when you
               remove financial barriers, girls thrive.
             </p>
@@ -92,8 +103,51 @@ export default function Students() {
         </div>
       </section>
 
+      {/* Photo feature */}
+      <section className="bg-secondary py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+          >
+            <motion.div variants={fadeUp} className="relative">
+              <img
+                src={writingStudyImg}
+                alt="Student writing"
+                className="w-full h-72 object-cover rounded-2xl shadow-lg"
+              />
+              <img
+                src={girlsEducationImg}
+                alt="Girls in education program"
+                className="absolute -bottom-6 -right-6 w-40 h-32 object-cover rounded-xl shadow-lg border-4 border-white hidden md:block"
+              />
+            </motion.div>
+            <motion.div variants={fadeUp}>
+              <span className="text-primary text-sm font-semibold uppercase tracking-widest">
+                Real Stories
+              </span>
+              <h2 className="mt-3 text-3xl font-bold text-foreground">
+                Every girl has a story worth telling.
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Our bahinis come from families who want to see their daughters succeed but
+                face real financial constraints. Without BEP, many would have had to leave
+                school after grade 10 — when education stops being free in Nepal.
+              </p>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                With a scholarship in hand, these girls show up every day, build skills,
+                and are on track to be the first in their families to finish high school.
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Grade Breakdown */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <motion.div
             variants={fadeUp}
@@ -118,7 +172,7 @@ export default function Students() {
                 key={g.grade}
                 variants={fadeUp}
                 data-testid={`card-grade-${g.grade.toLowerCase().replace(/\s+/g, "-")}`}
-                className="bg-white rounded-2xl border border-border p-6 text-center"
+                className="bg-secondary rounded-2xl border border-border p-6 text-center"
               >
                 <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4 ${g.color}`}>
                   {g.grade}
@@ -132,7 +186,7 @@ export default function Students() {
       </section>
 
       {/* What scholarship covers */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-background">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div
             variants={stagger}
@@ -173,7 +227,7 @@ export default function Students() {
                 (item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-4 bg-secondary rounded-xl px-5 py-4"
+                    className="flex items-center gap-4 bg-white rounded-xl border border-border px-5 py-4"
                     data-testid={`item-coverage-${item.toLowerCase().replace(/\s+/g, "-")}`}
                   >
                     <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">

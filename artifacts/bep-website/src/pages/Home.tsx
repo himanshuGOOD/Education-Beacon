@@ -3,6 +3,11 @@ import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Heart, BookOpen, Droplets, Zap } from "lucide-react";
 import ogImagePath from "@assets/ogImage.jpg";
+import girlsEducationImg from "@assets/photos/girls-education.jpg";
+import groupLearningImg from "@assets/photos/group-learning.jpg";
+import womenStudyingImg from "@assets/photos/women-studying.jpg";
+import studentReadingImg from "@assets/photos/student-reading.jpg";
+import studentsClassroomImg from "@assets/photos/students-classroom.jpg";
 
 const stats = [
   { value: 4, suffix: "", label: "Partner Schools" },
@@ -216,30 +221,76 @@ export default function Home() {
             </h2>
           </motion.div>
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
-          >
-            {stats.map((stat) => (
-              <motion.div
-                key={stat.label}
-                variants={fadeUp}
-                data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
-                className="text-center p-8 bg-secondary rounded-2xl"
-              >
-                <p className="text-4xl sm:text-5xl font-bold text-primary tabular-nums">
-                  <CountUp target={stat.value} suffix={stat.suffix} />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="grid grid-cols-2 gap-6"
+            >
+              {stats.map((stat) => (
+                <motion.div
+                  key={stat.label}
+                  variants={fadeUp}
+                  data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="text-center p-8 bg-secondary rounded-2xl"
+                >
+                  <p className="text-4xl sm:text-5xl font-bold text-primary tabular-nums">
+                    <CountUp target={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <p className="mt-3 text-sm font-medium text-muted-foreground leading-snug">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <img
+                src={girlsEducationImg}
+                alt="Girls receiving education"
+                className="w-full h-80 object-cover rounded-2xl shadow-lg"
+              />
+              <div className="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-lg p-5 border border-border max-w-[200px]">
+                <p className="text-3xl font-bold text-accent">100%</p>
+                <p className="text-xs text-muted-foreground mt-1 leading-snug">
+                  of our scholars have stayed in school
                 </p>
-                <p className="mt-3 text-sm font-medium text-muted-foreground leading-snug">
-                  {stat.label}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
+              </div>
+            </motion.div>
+          </div>
         </div>
+      </section>
+
+      {/* Photo Strip */}
+      <section className="py-4 bg-white overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="flex gap-4 px-4 sm:px-6 max-w-6xl mx-auto"
+        >
+          {[studentsClassroomImg, studentReadingImg, womenStudyingImg].map((src, i) => (
+            <div
+              key={i}
+              className="flex-1 overflow-hidden rounded-2xl aspect-video"
+            >
+              <img
+                src={src}
+                alt="BEP students learning"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+          ))}
+        </motion.div>
       </section>
 
       {/* Programs Section */}
@@ -275,26 +326,28 @@ export default function Home() {
                 key={program.title}
                 variants={fadeUp}
                 data-testid={`card-program-${program.title.toLowerCase().replace(/\s+/g, "-")}`}
-                className="group bg-white rounded-2xl p-8 border border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col"
+                className="group bg-white rounded-2xl border border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col overflow-hidden"
               >
-                <div className={`w-12 h-12 ${program.color} rounded-xl flex items-center justify-center mb-6`}>
+                <div className={`w-12 h-12 ${program.color} rounded-xl flex items-center justify-center m-8 mb-0`}>
                   <program.icon size={24} className={program.iconColor} />
                 </div>
-                <h3 className="text-xl font-bold text-foreground">{program.title}</h3>
-                <p className="mt-3 text-muted-foreground text-sm leading-relaxed flex-1">
-                  {program.description}
-                </p>
-                <div className="mt-5 pt-5 border-t border-border flex items-center justify-between">
-                  <span className="text-xs font-semibold text-accent bg-accent/10 px-3 py-1 rounded-full">
-                    {program.stat}
-                  </span>
-                  <Link
-                    href={program.href}
-                    data-testid={`link-learn-more-${program.title.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="text-primary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all"
-                  >
-                    Learn more <ArrowRight size={14} />
-                  </Link>
+                <div className="p-8 pt-5 flex flex-col flex-1">
+                  <h3 className="text-xl font-bold text-foreground">{program.title}</h3>
+                  <p className="mt-3 text-muted-foreground text-sm leading-relaxed flex-1">
+                    {program.description}
+                  </p>
+                  <div className="mt-5 pt-5 border-t border-border flex items-center justify-between">
+                    <span className="text-xs font-semibold text-accent bg-accent/10 px-3 py-1 rounded-full">
+                      {program.stat}
+                    </span>
+                    <Link
+                      href={program.href}
+                      data-testid={`link-learn-more-${program.title.toLowerCase().replace(/\s+/g, "-")}`}
+                      className="text-primary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all"
+                    >
+                      Learn more <ArrowRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -319,8 +372,8 @@ export default function Home() {
       </section>
 
       {/* UBC Collaboration Banner */}
-      <section className="py-20 bg-[#1a1a2e] text-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <section className="py-20 bg-[#1a1a2e] text-white overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             variants={stagger}
             initial="hidden"
@@ -364,27 +417,25 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="space-y-4">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                <h4 className="font-semibold text-white mb-2">Hands-On STEM Learning</h4>
-                <p className="text-white/60 text-sm leading-relaxed">
-                  Math (Calculus, Trigonometry, Algebra) and Science (Chemistry, Physics,
-                  Biology) — customized to support students as they transition to higher grades.
-                </p>
-              </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                <h4 className="font-semibold text-white mb-2">Interactive Virtual Learning</h4>
-                <p className="text-white/60 text-sm leading-relaxed">
-                  Pre-recorded lessons combined with live sessions, encouraging a vibrant
-                  learning community that crosses borders.
-                </p>
-              </div>
-              <div className="bg-primary/20 border border-primary/30 rounded-2xl p-6">
-                <h4 className="font-semibold text-white mb-2">Are you an organization?</h4>
-                <p className="text-white/60 text-sm leading-relaxed">
-                  BEP is collaborating with nonprofits and creative partners to maximize our
-                  impact on girls&rsquo; education in rural Nepal.
-                </p>
+            <motion.div variants={fadeUp} className="relative">
+              <img
+                src={groupLearningImg}
+                alt="Students in a STEM learning session"
+                className="w-full h-72 object-cover rounded-2xl shadow-xl"
+              />
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+                  <h4 className="font-semibold text-white text-sm mb-1">Hands-On STEM</h4>
+                  <p className="text-white/50 text-xs leading-relaxed">
+                    Math, Science, and English tailored for grade 9–12 transition.
+                  </p>
+                </div>
+                <div className="bg-primary/20 border border-primary/30 rounded-xl p-5">
+                  <h4 className="font-semibold text-white text-sm mb-1">Partner With Us</h4>
+                  <p className="text-white/50 text-xs leading-relaxed">
+                    NGOs and universities welcome to collaborate.
+                  </p>
+                </div>
               </div>
             </motion.div>
           </motion.div>

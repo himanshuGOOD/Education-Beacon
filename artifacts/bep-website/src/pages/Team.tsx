@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, Heart, Globe, GraduationCap } from "lucide-react";
+import womenStudyingImg from "@assets/photos/women-studying.jpg";
+import groupLearningImg from "@assets/photos/group-learning.jpg";
+import booksStudyImg from "@assets/photos/books-study.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -92,7 +95,7 @@ export default function Team() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start"
+            className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
           >
             <motion.div variants={fadeUp}>
               <span className="text-primary text-sm font-semibold uppercase tracking-widest">
@@ -119,23 +122,16 @@ export default function Team() {
               </p>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="space-y-5">
-              <div className="bg-accent/10 border border-accent/20 rounded-2xl p-6">
-                <p className="text-4xl font-bold text-accent">28%</p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  of girls in Nepal finish grades 11 and 12. We&rsquo;re here to change that.
-                </p>
-              </div>
-              <div className="bg-primary/10 border border-primary/20 rounded-2xl p-6">
-                <p className="text-4xl font-bold text-primary">$500</p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  is all it takes to cover one year of high school education in Parbat, Nepal.
-                </p>
-              </div>
-              <div className="bg-secondary rounded-2xl border border-border p-6">
-                <p className="text-4xl font-bold text-foreground">100%</p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  retention rate. Every girl we&rsquo;ve supported has stayed in school.
+            <motion.div variants={fadeUp} className="relative">
+              <img
+                src={womenStudyingImg}
+                alt="Women studying together"
+                className="w-full h-80 object-cover rounded-2xl shadow-lg"
+              />
+              <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-lg border border-border p-5 max-w-[190px]">
+                <p className="text-3xl font-bold text-accent">28%</p>
+                <p className="text-xs text-muted-foreground mt-1 leading-snug">
+                  of girls in Nepal finish grades 11 &amp; 12. We&rsquo;re changing that.
                 </p>
               </div>
             </motion.div>
@@ -143,8 +139,32 @@ export default function Team() {
         </div>
       </section>
 
+      {/* Stats */}
+      <section className="py-16 bg-secondary">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {[
+              { value: "28%", label: "Girls in Nepal who finish grades 11 & 12", color: "text-accent", bg: "bg-accent/10 border-accent/20" },
+              { value: "$500", label: "Annual cost of high school in Parbat, Nepal", color: "text-primary", bg: "bg-primary/10 border-primary/20" },
+              { value: "100%", label: "Of our scholars retained every year", color: "text-foreground", bg: "bg-white border-border" },
+            ].map((s) => (
+              <motion.div key={s.value} variants={fadeUp} className={`rounded-2xl border p-7 text-center ${s.bg}`}>
+                <p className={`text-4xl font-bold ${s.color}`}>{s.value}</p>
+                <p className="text-sm text-muted-foreground mt-2">{s.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* Values */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div
             variants={fadeUp}
@@ -168,7 +188,7 @@ export default function Team() {
                 key={value.title}
                 variants={fadeUp}
                 data-testid={`card-value-${value.title.toLowerCase().replace(/\s+/g, "-")}`}
-                className="bg-white rounded-2xl border border-border p-8"
+                className="bg-secondary rounded-2xl border border-border p-8"
               >
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-5">
                   <value.icon size={22} className="text-primary" />
@@ -182,21 +202,40 @@ export default function Team() {
       </section>
 
       {/* Team */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-background">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div
-            variants={fadeUp}
+            variants={stagger}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-14"
           >
-            <span className="text-primary text-sm font-semibold uppercase tracking-widest">
-              Our Team
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">
-              The people behind the mission.
-            </h2>
+            <motion.div variants={fadeUp}>
+              <span className="text-primary text-sm font-semibold uppercase tracking-widest">
+                Our Team
+              </span>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">
+                The people behind the mission.
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                BEP is built by passionate people across two continents — with local Nepali educators
+                and healthcare workers at the core, supported by an international team of volunteers
+                and university partners.
+              </p>
+            </motion.div>
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
+              <img
+                src={groupLearningImg}
+                alt="Group learning session"
+                className="w-full h-36 object-cover rounded-xl"
+              />
+              <img
+                src={booksStudyImg}
+                alt="Students with books"
+                className="w-full h-36 object-cover rounded-xl"
+              />
+            </motion.div>
           </motion.div>
 
           <motion.div
@@ -211,7 +250,7 @@ export default function Team() {
                 key={member.name}
                 variants={fadeUp}
                 data-testid={`card-team-${member.name.toLowerCase().replace(/\s+/g, "-")}`}
-                className="bg-secondary rounded-2xl border border-border p-7"
+                className="bg-white rounded-2xl border border-border p-7"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 text-primary font-bold text-lg">
