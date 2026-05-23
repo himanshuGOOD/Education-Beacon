@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
 import Home from "@/pages/Home";
 import Programs from "@/pages/Programs";
 import Students from "@/pages/Students";
@@ -18,6 +19,7 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Switch>

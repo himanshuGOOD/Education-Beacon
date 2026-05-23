@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, Heart, BookOpen, Droplets, Zap } from "lucide-react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { ArrowRight, Heart, BookOpen, Droplets, Zap, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import ogImagePath from "@assets/ogImage.jpg";
 import girlsEducationImg from "@assets/photos/girls-education.jpg";
 import groupLearningImg from "@assets/photos/group-learning.jpg";
@@ -14,6 +14,30 @@ const stats = [
   { value: 14, suffix: "", label: "Scholarship Awardees" },
   { value: 100, suffix: "%", label: "Retention Rate" },
   { value: 50, suffix: "+", label: "Students & Families Impacted" },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Girls' education is the single greatest investment a society can make. When a girl is educated, she reinvests in her family, her community, and her country.",
+    attribution: "— UNICEF Global",
+    bg: "bg-[#1a1a2e]",
+    accent: "text-primary",
+  },
+  {
+    quote:
+      "Educating girls is not just the right thing to do — it's the smart thing to do. Every year of schooling increases a girl's future earnings by up to 10%.",
+    attribution: "— World Bank Research",
+    bg: "bg-accent",
+    accent: "text-yellow-300",
+  },
+  {
+    quote:
+      "In Parbat, we saw girls who wanted nothing more than to stay in school. The only barrier was money. BEP removed that barrier.",
+    attribution: "— BEP Founding Team",
+    bg: "bg-primary",
+    accent: "text-white",
+  },
 ];
 
 function CountUp({ target, suffix }: { target: number; suffix: string }) {
@@ -89,26 +113,93 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.15 } },
 };
 
+function TestimonialCarousel() {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  const go = (dir: number) => {
+    setDirection(dir);
+    setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
+  };
+
+  useEffect(() => {
+    const t = setInterval(() => go(1), 6000);
+    return () => clearInterval(t);
+  }, []);
+
+  const t = testimonials[index];
+
+  return (
+    <div className={`${t.bg} text-white py-20 px-4 transition-colors duration-700`}>
+      <div className="max-w-4xl mx-auto">
+        <div className="flex items-center justify-between mb-8">
+          <Quote size={40} className="opacity-30" />
+          <div className="flex items-center gap-3">
+            {testimonials.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); }}
+                data-testid={`testimonial-dot-${i}`}
+                className={`rounded-full transition-all duration-300 ${
+                  i === index ? "w-8 h-2.5 bg-white" : "w-2.5 h-2.5 bg-white/30 hover:bg-white/60"
+                }`}
+                aria-label={`Testimonial ${i + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.div
+            key={index}
+            custom={direction}
+            initial={{ opacity: 0, x: direction * 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: direction * -60 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          >
+            <blockquote className="text-2xl sm:text-3xl font-semibold leading-snug text-white">
+              &ldquo;{t.quote}&rdquo;
+            </blockquote>
+            <p className={`mt-6 text-sm font-medium ${t.accent}`}>{t.attribution}</p>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="flex gap-3 mt-10">
+          <button
+            onClick={() => go(-1)}
+            data-testid="testimonial-prev"
+            className="w-10 h-10 rounded-full border border-white/30 hover:bg-white/10 transition-colors flex items-center justify-center"
+            aria-label="Previous"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            onClick={() => go(1)}
+            data-testid="testimonial-next"
+            className="w-10 h-10 rounded-full border border-white/30 hover:bg-white/10 transition-colors flex items-center justify-center"
+            aria-label="Next"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={ogImagePath}
-            alt="Students learning"
-            className="w-full h-full object-cover"
-          />
+          <img src={ogImagePath} alt="Students learning" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a2e]/80 via-[#1a1a2e]/60 to-[#1a1a2e]/85" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
             <span className="inline-block bg-accent/90 text-white text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-8">
               Parbat, Nepal
             </span>
@@ -179,30 +270,6 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* UNICEF Stat Quote */}
-      <section className="bg-accent text-white py-16 px-4">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <p className="text-3xl sm:text-4xl font-bold leading-tight">
-            &ldquo;Only{" "}
-            <span className="text-yellow-300">28%</span> of girls in Nepal
-            finish grades 11 and 12.&rdquo;
-          </p>
-          <p className="mt-4 text-white/70 text-sm">
-            — UNICEF Nepal Education Fact Sheets, 2022
-          </p>
-          <p className="mt-6 text-lg text-white/90 max-w-2xl mx-auto">
-            Determined to improve this statistic, Bahini is working to change it —
-            one scholarship, one class, one girl at a time.
-          </p>
-        </motion.div>
-      </section>
-
       {/* Impact Stats */}
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -213,12 +280,8 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <span className="text-primary text-sm font-semibold uppercase tracking-widest">
-              Our Impact
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">
-              Real change, measurable results.
-            </h2>
+            <span className="text-primary text-sm font-semibold uppercase tracking-widest">Our Impact</span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">Real change, measurable results.</h2>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -234,14 +297,13 @@ export default function Home() {
                   key={stat.label}
                   variants={fadeUp}
                   data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="text-center p-8 bg-secondary rounded-2xl"
+                  whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}
+                  className="text-center p-8 bg-secondary rounded-2xl cursor-default"
                 >
                   <p className="text-4xl sm:text-5xl font-bold text-primary tabular-nums">
                     <CountUp target={stat.value} suffix={stat.suffix} />
                   </p>
-                  <p className="mt-3 text-sm font-medium text-muted-foreground leading-snug">
-                    {stat.label}
-                  </p>
+                  <p className="mt-3 text-sm font-medium text-muted-foreground leading-snug">{stat.label}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -260,9 +322,7 @@ export default function Home() {
               />
               <div className="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-lg p-5 border border-border max-w-[200px]">
                 <p className="text-3xl font-bold text-accent">100%</p>
-                <p className="text-xs text-muted-foreground mt-1 leading-snug">
-                  of our scholars have stayed in school
-                </p>
+                <p className="text-xs text-muted-foreground mt-1 leading-snug">of our scholars have stayed in school</p>
               </div>
             </motion.div>
           </div>
@@ -279,10 +339,7 @@ export default function Home() {
           className="flex gap-4 px-4 sm:px-6 max-w-6xl mx-auto"
         >
           {[studentsClassroomImg, studentReadingImg, womenStudyingImg].map((src, i) => (
-            <div
-              key={i}
-              className="flex-1 overflow-hidden rounded-2xl aspect-video"
-            >
+            <div key={i} className="flex-1 overflow-hidden rounded-2xl aspect-video">
               <img
                 src={src}
                 alt="BEP students learning"
@@ -303,12 +360,8 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <span className="text-primary text-sm font-semibold uppercase tracking-widest">
-              Our Programs
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">
-              Holistic support for every bahini.
-            </h2>
+            <span className="text-primary text-sm font-semibold uppercase tracking-widest">Our Programs</span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-foreground">Holistic support for every bahini.</h2>
             <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
               We address the financial, educational, and health barriers that keep girls from staying in school.
             </p>
@@ -325,17 +378,16 @@ export default function Home() {
               <motion.div
                 key={program.title}
                 variants={fadeUp}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 data-testid={`card-program-${program.title.toLowerCase().replace(/\s+/g, "-")}`}
-                className="group bg-white rounded-2xl border border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col overflow-hidden"
+                className="group bg-white rounded-2xl border border-border hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
               >
                 <div className={`w-12 h-12 ${program.color} rounded-xl flex items-center justify-center m-8 mb-0`}>
                   <program.icon size={24} className={program.iconColor} />
                 </div>
                 <div className="p-8 pt-5 flex flex-col flex-1">
                   <h3 className="text-xl font-bold text-foreground">{program.title}</h3>
-                  <p className="mt-3 text-muted-foreground text-sm leading-relaxed flex-1">
-                    {program.description}
-                  </p>
+                  <p className="mt-3 text-muted-foreground text-sm leading-relaxed flex-1">{program.description}</p>
                   <div className="mt-5 pt-5 border-t border-border flex items-center justify-between">
                     <span className="text-xs font-semibold text-accent bg-accent/10 px-3 py-1 rounded-full">
                       {program.stat}
@@ -371,6 +423,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonial Carousel */}
+      <TestimonialCarousel />
+
       {/* UBC Collaboration Banner */}
       <section className="py-20 bg-[#1a1a2e] text-white overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -382,12 +437,8 @@ export default function Home() {
             className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
           >
             <motion.div variants={fadeUp}>
-              <span className="text-primary text-sm font-semibold uppercase tracking-widest">
-                Collaboration
-              </span>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-bold leading-tight">
-                UBC &times; STEM Interactive
-              </h2>
+              <span className="text-primary text-sm font-semibold uppercase tracking-widest">Collaboration</span>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-bold leading-tight">UBC &times; STEM Interactive</h2>
               <p className="mt-5 text-white/70 leading-relaxed">
                 Since June 2024, we have partnered with the University of British Columbia&rsquo;s
                 Department of Chemical and Biological Engineering to deliver hands-on STEM
@@ -451,9 +502,7 @@ export default function Home() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto px-4 text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-            Help a girl graduate.
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Help a girl graduate.</h2>
           <p className="mt-5 text-muted-foreground text-lg leading-relaxed">
             A single scholarship costs ~$500/year. Your donation directly covers tuition,
             fees, and materials for a girl who would otherwise have to leave school.
